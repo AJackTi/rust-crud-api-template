@@ -1,0 +1,65 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/configure-pages@v6
+      - name: Build rustdoc
+        run: cargo doc --workspace --no-deps
+      - name: Create docs landing page
+        run: |
+          python3 - > target/doc/index.html <<'PY'
+          import html
+          import json
+          import subprocess
+
+          metadata = json.loads(
+              subprocess.check_output(
+                  ["cargo", "metadata", "--no-deps", "--format-version", "1"]
+              )
+          )
+          items = []
+          for package in sorted(metadata["packages"], key=lambda pkg: pkg["name"]):
+              crate = package["name"].replace("-", "_")
+              items.append(
+                  f'<li><a href="{crate}/index.html">{html.escape(package["name"])}</a></li>'
+              )
+          print(
+              "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+              "<title>Crate documentation</title></head><body>"
+              "<h1>Clean Architecture CRUD API — crate docs</h1><ul>"
+              + "".join(items)
+              + "</ul></body></html>"
+          )
+          PY
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: target/doc
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

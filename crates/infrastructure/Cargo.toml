@@ -1,0 +1,23 @@
+[package]
+name = "crud-infrastructure"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Infrastructure layer: SQLx SQLite repository, migrations, config and health probe"
+
+[dependencies]
+async-trait.workspace = true
+time.workspace = true
+crud-application.workspace = true
+crud-domain.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+
+[lints]
+workspace = true

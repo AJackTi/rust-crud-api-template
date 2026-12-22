@@ -1,0 +1,17 @@
+[package]
+name = "crud-domain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Domain layer: entities, value objects, errors and repository ports"
+
+[dependencies]
+async-trait.workspace = true
+time.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

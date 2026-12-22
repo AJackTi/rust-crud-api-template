@@ -1,0 +1,9 @@
+# Typos configuration (https://github.com/crate-ci/typos)
+[files]
+extend-exclude = ["target", ".git", "Cargo.lock"]
+
+[default]
+extend-ignore-re = [
+    "crud[-_][a-z]+",
+    "[a-z0-9_]+::[a-z0-9_:]+",
+]

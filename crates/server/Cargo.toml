@@ -1,0 +1,29 @@
+[package]
+name = "crud-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Composition root: wires configuration, SQLite adapters, use cases and the Axum HTTP app"
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+crud-api.workspace = true
+crud-application.workspace = true
+crud-infrastructure.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true
+crud-domain.workspace = true
+http-body-util.workspace = true
+serde_json.workspace = true
+tower.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true
