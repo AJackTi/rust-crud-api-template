@@ -26,7 +26,7 @@ crud-api = { version = "0.1.0", path = "crates/api" }
 axum = "0.8"
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
 tower = { version = "0.5", features = ["util"] }
-tower-http = { version = "0.6", features = ["request-id", "trace"] }
+tower-http = { version = "0.7", features = ["request-id", "trace"] }
 http-body-util = "0.1"
 
 # Persistence
